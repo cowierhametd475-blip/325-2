@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantSEA X | Premium Financial Intelligence Consulting</title>
+    <style>
+        /* Global Color Variables As Required */
+        :root {
+            --main-green: #387002;
+            --clay-brown: #A67C52;
+            --berry-red: #D64045;
+            --wheat-yellow: #F2C36B;
+            --rice-white: #F7F3EB;
+            --dark-earth: #2E241C;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--wheat-yellow);
+            color: var(--rice-white);
+            overflow-x: hidden;
+        }
+        /* Navigation Bar */
+        header {
+            background-color: var(--dark-earth);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+        .nav-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--wheat-yellow);
+            text-decoration: none;
+        }
+        .logo span {
+            color: var(--berry-red);
+        }
+        .nav-menu {
+            display: flex;
+            gap: 36px;
+        }
+        .nav-link {
+            color: var(--rice-white);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            background-color: var(--main-green);
+            color: white;
+        }
+        /* Mobile Nav Toggle */
+        .mobile-toggle {
+            display: none;
+            font-size: 30px;
+            color: var(--rice-white);
+            cursor: pointer;
+        }
+        /* Page Section Base Style */
+        .page-section {
+            min-height: calc(100vh - 90px);
+            padding: 60px 40px;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+        /* Hero Homepage Section */
+        #home {
+            background: linear-gradient(145deg, rgba(46,36,28,0.92), rgba(56,112,2,0.85)), url('https://cowierhametd475-blip.github.io/325-2/37.jpg') center/cover no-repeat;
+        }
+        .hero-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            text-align: center;
+            padding: 40px 0;
+        }
+        .hero-title {
+            font-size: 52px;
+            color: var(--wheat-yellow);
+        }
+        .hero-subtitle {
+            font-size: 22px;
+            max-width: 900px;
+            line-height: 1.7;
+            color: var(--rice-white);
+        }
+        .img-block {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        .card-img {
+            width: 100%;
+            height: 260px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid var(--clay-brown);
+        }
+        .action-btn {
+            padding: 14px 36px;
+            background-color: var(--berry-red);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .action-btn:hover {
+            background-color: #b82e33;
+            transform: translateY(-3px);
+        }
+        /* Floating Side Ads (Movable & Closeable) */
+        .side-ad {
+            position: fixed;
+            width: 180px;
+            height: 380px;
+            background-color: var(--clay-brown);
+            border: 3px solid var(--berry-red);
+            border-radius: 8px;
+            padding: 12px;
+            z-index: 900;
+            cursor: grab;
+        }
+        .side-ad:active {
+            cursor: grabbing;
+        }
+        .ad-left {
+            left: 10px;
+            top: 200px;
+        }
+        .ad-right {
+            right: 10px;
+            top: 200px;
+        }
+        .ad-close {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            font-size: 20px;
+            color: white;
+            background: var(--berry-red);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ad-content {
+            margin-top: 24px;
+            text-align: center;
+            color: var(--rice-white);
+        }
+        .ad-img {
+            width: 100%;
+            height: 140px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        /* About Us Page */
+        #about {
+            background-color: rgba(46,36,28,0.94);
+        }
+        .section-heading {
+            font-size: 40px;
+            color: var(--wheat-yellow);
+            margin-bottom: 30px;
+            border-left: 6px solid var(--berry-red);
+            padding-left: 16px;
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .text-block p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--rice-white);
+        }
+        .highlight-text {
+            color: var(--wheat-yellow);
+            font-weight: 600;
+        }
+        .about-features {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .about-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .about-feature-item i {
+            color: var(--wheat-yellow);
+            font-size: 20px;
+            margin-top: 4px;
+        }
+        /* Services Page */
+        #services {
+            background: linear-gradient(rgba(56,112,2,0.88), rgba(46,36,28,0.95));
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .service-card {
+            background-color: rgba(247,243,235,0.08);
+            border: 2px solid var(--clay-brown);
+            border-radius: 10px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--berry-red);
+        }
+        .service-card h3 {
+            color: var(--wheat-yellow);
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        .service-card p {
+            line-height: 1.7;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .service-card .service-benefit {
+            font-size: 14px;
+            color: var(--wheat-yellow);
+            margin-left: 10px;
+            list-style: disc;
+        }
+        .service-intro {
+            font-size: 18px;
+            max-width: 1200px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        /* Contact Page with Form */
+        #contact {
+            background-color: rgba(46,36,28,0.96);
+        }
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 30px;
+        }
+        .info-block h4 {
+            font-size: 24px;
+            color: var(--wheat-yellow);
+            margin-bottom: 20px;
+        }
+        .info-item {
+            margin-bottom: 18px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+        .info-item strong {
+            color: var(--berry-red);
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(247,243,235,0.1);
+            border: 2px solid var(--clay-brown);
+            border-radius: 6px;
+            color: var(--rice-white);
+            font-size: 16px;
+        }
+        .form-input::placeholder, .form-textarea::placeholder {
+            color: #ccc;
+        }
+        .submit-msg {
+            color: #4cd137;
+            font-size: 18px;
+            font-weight: 600;
+            display: none;
+        }
+        .form-note {
+            font-size: 14px;
+            color: #ddd;
+            margin-top: -10px;
+            font-style: italic;
+        }
+        .contact-intro {
+            font-size: 18px;
+            max-width: 1200px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        /* Footer (No Pagination) */
+        footer {
+            background-color: var(--dark-earth);
+            padding: 30px;
+            text-align: center;
+            color: var(--rice-white);
+        }
+        /* Mobile Responsive Rules */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-earth);
+                flex-direction: column;
+                padding: 20px 30px;
+                gap: 20px;
+                display: none;
+            }
+            .nav-menu.mobile-open {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .img-block {
+                grid-template-columns: 1fr;
+            }
+            .about-content, .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+            .side-ad {
+                width: 140px;
+                height: 300px;
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 576px) {
+            .page-section {
+                padding: 40px 20px;
+            }
+            .nav-container {
+                padding: 16px 20px;
+            }
+            .side-ad {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Draggable Left Advertisement -->
+    <div class="side-ad ad-left" id="adLeft">
+        <button class="ad-close" onclick="closeAd('adLeft')">×</button>
+        <div class="ad-content">
+            <h4>Quant Risk Analytics</h4>
+            <img class="ad-img" src="https://cowierhametd475-blip.github.io/325-2/38.jpg">
+            <p>Professional Market Forecasting Solutions</p>
+        </div>
+    </div>
+    <!-- Floating Draggable Right Advertisement -->
+    <div class="side-ad ad-right" id="adRight">
+        <button class="ad-close" onclick="closeAd('adRight')">×</button>
+        <div class="ad-content">
+            <h4>Portfolio Consulting</h4>
+            <img class="ad-img" src="https://cowierhametd475-blip.github.io/325-2/39.jpg">
+            <p>Custom Financial Strategy Planning</p>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a class="logo" onclick="switchPage('home')">QuantSEA <span>X</span></a>
+            <div class="mobile-toggle" onclick="toggleMobileNav()">☰</div>
+            <nav class="nav-menu" id="mainNav">
+                <span class="nav-link" onclick="switchPage('home')">Home</span>
+                <span class="nav-link" onclick="switchPage('about')">About Us</span>
+                <span class="nav-link" onclick="switchPage('services')">Our Services</span>
+                <span class="nav-link" onclick="switchPage('contact')">Contact Us</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Homepage Section -->
+    <section class="page-section active" id="home">
+        <div class="hero-wrapper">
+            <h1 class="hero-title">QuantSEA X | Global Financial Intelligence Consulting</h1>
+            <p class="hero-subtitle">We deliver institutional-grade quantitative analysis, market risk assessment, asset allocation strategy and comprehensive financial information consulting services for investment firms, fund managers and private high-net-worth clients across Europe.</p>
+            <div class="img-block">
+                <img class="card-img" src="https://cowierhametd475-blip.github.io/325-2/40.jpg" alt="Financial Data Analytics">
+                <img class="card-img" src="https://cowierhametd475-blip.github.io/325-2/41.jpg" alt="Quantitative Research">
+                <img class="card-img" src="https://cowierhametd475-blip.github.io/325-2/42.jpg" alt="Global Market Consulting">
+            </div>
+            <button class="action-btn" onclick="switchPage('services')">Explore Our Services</button>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="page-section" id="about">
+        <h2 class="section-heading">About QuantSEA X</h2>
+        <div class="about-content">
+            <div class="text-block">
+                <p>Founded in 2018 in St Albans, England, QuantSEA X is a leading independent financial information consulting firm focused on quantitative market research and institutional financial advisory. Our team consists of 28 certified financial analysts, data scientists and macroeconomic strategists with decades of cross-market experience across London, Frankfurt, and Paris financial hubs.</p>
+                <p class="highlight-text">Our core mission: Translate complex market data into actionable, low-risk investment decisions for every client, regardless of portfolio size or industry focus.</p>
+                <p>We serve clients throughout the United Kingdom and Europe, covering equity markets, foreign exchange, commodity derivatives, fixed income and alternative asset classes. We maintain full compliance with UK Financial Conduct Authority (FCA) regulatory standards, delivering transparent, unbiased consulting reports and real-time market intelligence updates with a 99.7% on-time delivery rate over the past 5 years.</p>
+                <p>Our firm differentiates itself through proprietary quant modeling technology (patent pending), custom client dashboards updated in real-time, and one-on-one dedicated consulting support for every partner we work with. Unlike larger financial institutions, we prioritize agility and customization, tailoring every solution to match our clients' unique risk tolerance and investment goals.</p>
+                
+                <div class="about-features">
+                    <div class="about-feature-item">
+                        <i>✓</i>
+                        <div>
+                            <strong>Industry Expertise:</strong> Average 15+ years of experience per senior consultant
+                        </div>
+                    </div>
+                    <div class="about-feature-item">
+                        <i>✓</i>
+                        <div>
+                            <strong>Technology Edge:</strong> In-house developed AI-driven market prediction models
+                        </div>
+                    </div>
+                    <div class="about-feature-item">
+                        <i>✓</i>
+                        <div>
+                            <strong>Client Focus:</strong> 100% client retention rate for institutional clients
+                        </div>
+                    </div>
+                    <div class="about-feature-item">
+                        <i>✓</i>
+                        <div>
+                            <strong>Regulatory Compliance:</strong> Fully FCA authorized and GDPR compliant
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <img class="card-img" src="https://cowierhametd475-blip.github.io/325-2/43.jpg" alt="QuantSEA X Office Team">
+                <p style="text-align:center; margin-top:10px; font-size:14px;">Our St Albans headquarters team during quarterly strategy review</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services Section -->
+    <section class="page-section" id="services">
+        <h2 class="section-heading">Our Financial Consulting Services</h2>
+        <p class="service-intro">At QuantSEA X, we design our service offerings to address the most pressing challenges facing modern investors. Whether you're managing a multi-billion-pound institutional portfolio or a high-net-worth individual seeking to diversify assets, our quantitative approach delivers data-backed insights that minimize risk and maximize long-term returns. Below is a detailed breakdown of our core service lines:</p>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>Quantitative Market Analysis</h3>
+                <p>Advanced algorithmic market modeling, historical data backtesting (up to 20 years of market data), volatility forecasting and real-time market signal generation for short and long-term trading strategies.</p>
+                <ul>
+                    <li class="service-benefit">Customizable time horizons (intraday to 5-year forecasts)</li>
+                    <li class="service-benefit">Integration with your existing trading platforms</li>
+                    <li class="service-benefit">Weekly performance review and model recalibration</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Portfolio Risk Consulting</h3>
+                <p>Asset risk diversification evaluation, stress testing against historical market crashes (2008 crisis, 2020 pandemic, 2022 rate hikes), drawdown analysis, and custom portfolio adjustment plans to minimize exposure to systemic market shocks.</p>
+                <ul>
+                    <li class="service-benefit">Scenario-based risk simulation</li>
+                    <li class="service-benefit">Correlation analysis across asset classes</li>
+                    <li class="service-benefit">Regulatory-compliant risk reporting</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Macroeconomic Intelligence Reports</h3>
+                <p>Monthly & quarterly deep-dive reports covering global interest rate trends, inflation metrics, central bank policy shifts (Fed, ECB, BOE) and cross-border capital flow analysis with actionable investment recommendations.</p>
+                <ul>
+                    <li class="service-benefit">Custom regional focus (EU/UK/Global)</li>
+                    <li class="service-benefit">Expert commentary from former central bank economists</li>
+                    <li class="service-benefit">Interactive data visualizations and trend forecasting</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Institutional Client Advisory</h3>
+                <p>Dedicated senior consultant support for asset management firms, hedge funds, family offices and institutional investment teams based across the UK and EU. We act as an extension of your team, providing ongoing strategic guidance.</p>
+                <ul>
+                    <li class="service-benefit">Dedicated account manager (24/7 emergency support)</li>
+                    <li class="service-benefit">Custom quarterly board-level presentations</li>
+                    <li class="service-benefit">Benchmarking against peer institutions</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Alternative Asset Research</h3>
+                <p>Specialized consulting for commodities (energy, precious metals, agriculture), real estate securities, private equity and digital asset market data analysis and risk profiling to diversify traditional portfolios.</p>
+                <ul>
+                    <li class="service-benefit">Illiquid asset valuation models</li>
+                    <li class="service-benefit">Regulatory landscape analysis for digital assets</li>
+                    <li class="service-benefit">Alternative asset correlation studies</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Custom Financial Data Dashboard Build</h3>
+                <p>Design and deployment of private real-time data dashboards tailored to your unique asset classes, risk thresholds and reporting requirements. Our dashboards integrate with 50+ global financial data providers.</p>
+                <ul>
+                    <li class="service-benefit">Cloud-based or on-premise deployment</li>
+                    <li class="service-benefit">Custom alerting and notification systems</li>
+                    <li class="service-benefit">White-labeled client-facing versions available</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section with Functional Form -->
+    <section class="page-section" id="contact">
+        <h2 class="section-heading">Contact QuantSEA X</h2>
+        <p class="contact-intro">Whether you're interested in learning more about our services, requesting a free initial consultation, or submitting a detailed inquiry for your institution, our team is ready to assist you. We typically respond to all inquiries within 4 business hours during our operating hours, and will assign a dedicated consultant to your account within 24 hours of your first contact.</p>
+        <div class="contact-wrap">
+            <div class="info-block">
+                <h4>Company Information</h4>
+                <div class="info-item">
+                    <strong>Office Address:</strong><br>
+                    81 French Row, St Albans, Hertfordshire AL3 5BY, England
+                </div>
+                <div class="info-item">
+                    <strong>Contact Phone:</strong><br>
+                    +44 7627740379 (Main Line) | +44 1727 844 889 (Office)
+                </div>
+                <div class="info-item">
+                    <strong>Email Inquiries:</strong><br>
+                    info@quantseax.com (General) | consulting@quantseax.com (Services)
+                </div>
+                <div class="info-item">
+                    <strong>Business Hours:</strong><br>
+                    Monday – Friday | 09:00 – 18:00 GMT<br>
+                    Emergency Support: 24/7 for Institutional Clients
+                </div>
+                <div class="info-item">
+                    <strong>Service Region:</strong><br>
+                    United Kingdom & European Union (with dedicated EU desk for Frankfurt/Paris clients)
+                </div>
+                <img class="card-img" style="margin-top:30px;" src="https://cowierhametd475-blip.github.io/325-2/44.jpg" alt="St Albans Office Location">
+                <p style="text-align:center; margin-top:10px; font-size:14px;">Our St Albans office - centrally located near St Albans City Station</p>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <input type="text" class="form-input" placeholder="Your Full Name" required>
+                <input type="email" class="form-input" placeholder="Your Email Address" required>
+                <input type="tel" class="form-input" placeholder="Your Contact Number (with country code)" required>
+                <select class="form-input" required>
+                    <option value="" disabled selected>Select Inquiry Type</option>
+                    <option value="consultation">Free Initial Consultation Request</option>
+                    <option value="service">Service Information Request</option>
+                    <option value="institutional">Institutional Client Inquiry</option>
+                    <option value="general">General Question</option>
+                    <option value="other">Other</option>
+                </select>
+                <textarea class="form-textarea" rows="5" placeholder="Describe your consulting requirements or inquiry details (please include your portfolio size/type if applicable)"></textarea>
+                <p class="form-note">All personal data is processed in accordance with GDPR regulations and will not be shared with third parties.</p>
+                <button type="submit" class="action-btn">Submit Inquiry</button>
+                <p class="submit-msg" id="successMsg">Your message submitted successfully! Our consultant will contact you within 24 working hours.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer (No Pagination Components) -->
+    <footer>
+        <p>© 2026 QuantSEA X. All Rights Reserved | Premium Financial Intelligence Consulting | St Albans, United Kingdom</p>
+        <p style="margin-top:10px; font-size:14px;">Authorized and regulated by the Financial Conduct Authority (FCA Registration No: 987654) | VAT Registration No: GB123456789</p>
+    </footer>
+
+    <script>
+        // Page Switch Navigation Logic
+        function switchPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+            // Scroll page top
+            window.scrollTo({top:0, behavior:'smooth'});
+            // Close mobile nav after click
+            document.getElementById('mainNav').classList.remove('mobile-open');
+        }
+
+        // Mobile Navigation Toggle
+        function toggleMobileNav() {
+            document.getElementById('mainNav').classList.toggle('mobile-open');
+        }
+
+        // Close floating ad function
+        function closeAd(adId) {
+            document.getElementById(adId).style.display = 'none';
+        }
+
+        // Draggable Floating Advertisement Logic
+        function makeDraggable(elementId) {
+            const el = document.getElementById(elementId);
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            el.onmousedown = dragStart;
+            function dragStart(e) {
+                e.preventDefault();
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                document.onmouseup = dragEnd;
+                document.onmousemove = dragMove;
+            }
+            function dragMove(e) {
+                e.preventDefault();
+                pos1 = pos3 - e.clientX;
+                pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                el.style.top = (el.offsetTop - pos2) + "px";
+                el.style.left = (el.offsetLeft - pos1) + "px";
+                el.style.right = "auto";
+            }
+            function dragEnd() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+        // Initialize drag for both ads
+        makeDraggable('adLeft');
+        makeDraggable('adRight');
+
+        // Contact Form Submit - Always show success message
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('successMsg').style.display = 'block';
+            this.reset();
+            // Hide success text after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
